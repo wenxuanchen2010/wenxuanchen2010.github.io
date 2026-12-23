@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio of Wenxuan Chen, a Neuqua Valley High School sophomore focused on competitive math (AIME qualifier, ICTM), STEM academics, 2000-rated chess, and software engineering." />
+  <meta name="theme-color" content="#0b0d10" />
+  <title>Wenxuan Chen — Competitive Math, Academics &amp; Engineering</title>
+
+  <!-- Crisp technical/editorial typography with fast display swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/base.css" />
+  <link rel="stylesheet" href="./styles/components.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Subtle architectural coordinate grid background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation Shell -->
+  <header id="site-header" class="site-header"></header>
+
+  <!-- Main Content (Math & Personal Identity First) -->
+  <main id="main-content" class="main-content">
+    <section id="hero" class="section section-hero" aria-label="Introduction"></section>
+    <section id="math-academics" class="section section-math" aria-labelledby="math-heading"></section>
+    <section id="highlights" class="section section-highlights" aria-labelledby="highlights-heading"></section>
+    <section id="chess-shorts" class="section section-chess" aria-labelledby="chess-heading"></section>
+    <section id="game" class="section section-game" aria-labelledby="game-heading"></section>
+    <section id="athletics" class="section section-athletics" aria-labelledby="athletics-heading"></section>
+  </main>
+
+  <!-- Footer & Inquiry Block -->
+  <footer id="contact" class="site-footer" aria-labelledby="contact-heading"></footer>
+
+  <!-- Accessible Slide-Over Devlog Drawer -->
+  <div id="devlog-drawer-root"></div>
+
+  <!-- Live toast region for copy / form feedback -->
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

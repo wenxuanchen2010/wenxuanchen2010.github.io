@@ -1,0 +1,72 @@
+/* ==========================================================================
+   Design Tokens — Editorial / Technical Dark-Mode-First System
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --bg-canvas: #0b0d10;
+  --bg-elevated: #11151b;
+  --bg-surface: #161b23;
+  --bg-surface-hover: #1c232d;
+  --bg-inset: #090b0e;
+
+  /* Borders & Hairlines */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-default: rgba(255, 255, 255, 0.13);
+  --border-strong: rgba(255, 255, 255, 0.22);
+
+  /* Typography Ink (WCAG AA+ contrast on dark surfaces) */
+  --text-primary: #f2f5f8;
+  --text-secondary: #a4b0c0;
+  --text-muted: #768396;
+  --text-inverse: #090b0e;
+
+  /* Disciplined Accents */
+  --accent-emerald: #3ecf8e;
+  --accent-emerald-dim: rgba(62, 207, 142, 0.14);
+  --accent-emerald-border: rgba(62, 207, 142, 0.34);
+
+  --accent-amber: #e2b76b;
+  --accent-amber-dim: rgba(226, 183, 107, 0.14);
+  --accent-amber-border: rgba(226, 183, 107, 0.34);
+
+  --accent-sky: #6cb4ee;
+  --accent-sky-dim: rgba(108, 180, 238, 0.14);
+  --accent-sky-border: rgba(108, 180, 238, 0.32);
+
+  /* Typography Families */
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.35rem;      /* 21.6px */
+  --text-2xl: clamp(1.6rem, 2.6vw, 2.15rem);
+  --text-hero: clamp(2.25rem, 5vw, 3.85rem);
+
+  /* Layout & Spacing */
+  --container-max: 1120px;
+  --gutter: clamp(1.1rem, 3.5vw, 2.25rem);
+  --section-py: clamp(3.75rem, 7vw, 6.25rem);
+  --nav-height: 64px;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px rgba(0, 0, 0, 0.28);
+  --shadow-drawer: -16px 0 48px rgba(0, 0, 0, 0.6);
+
+  /* Motion (GPU-accelerated transforms & opacity only) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-med: 280ms;
+}
