@@ -1,8 +1,24 @@
 /**
- * Sticky Navigation Bar + Mobile Drawer + Scroll-Spy Wiring
+ * Sticky Navigation Bar + Theme Toggle + Mobile Drawer + Scroll-Spy Wiring
  */
 
-export function renderNavbar(container, data) {
+const SUN_ICON = `
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2"></path><path d="M12 20v2"></path>
+    <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+    <path d="M2 12h2"></path><path d="M20 12h2"></path>
+    <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+  </svg>
+`;
+
+const MOON_ICON = `
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+  </svg>
+`;
+
+export function renderNavbar(container, data, { themeController }) {
   const { identity, nav } = data;
 
   container.innerHTML = `
@@ -26,6 +42,16 @@ export function renderNavbar(container, data) {
         <a href="#math-academics" class="btn btn-ghost btn-sm mono nav-cta-desktop">
           AIME · 103.5
         </a>
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          class="theme-toggle-btn"
+          aria-label="Toggle light theme"
+          aria-pressed="false"
+        >
+          <span id="theme-toggle-icon" style="display: inline-flex;"></span>
+          <span id="theme-toggle-label" class="theme-toggle-label"></span>
+        </button>
         <button
           type="button"
           class="mobile-menu-btn"
@@ -53,6 +79,34 @@ export function renderNavbar(container, data) {
     </nav>
   `;
 
+  // Wire Theme Toggle
+  const themeBtn = container.querySelector('#theme-toggle-btn');
+  const themeIcon = container.querySelector('#theme-toggle-icon');
+  const themeLabel = container.querySelector('#theme-toggle-label');
+
+  const syncThemeButton = (theme) => {
+    const isLight = theme === 'light';
+    themeIcon.innerHTML = isLight ? MOON_ICON : SUN_ICON;
+    themeLabel.textContent = isLight ? 'Dark' : 'Light';
+    themeBtn.setAttribute('aria-pressed', String(isLight));
+    themeBtn.setAttribute(
+      'aria-label',
+      isLight ? 'Switch to dark theme' : 'Switch to light theme'
+    );
+    themeBtn.setAttribute(
+      'title',
+      isLight ? 'Switch to dark theme' : 'Switch to light theme'
+    );
+  };
+
+  syncThemeButton(themeController.getTheme());
+
+  themeBtn.addEventListener('click', () => {
+    const next = themeController.toggle();
+    syncThemeButton(next);
+  });
+
+  // Wire Mobile Menu
   const menuBtn = container.querySelector('#mobile-menu-btn');
   const mobilePanel = container.querySelector('#mobile-nav-panel');
 

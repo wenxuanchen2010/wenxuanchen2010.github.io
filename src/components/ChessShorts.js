@@ -6,8 +6,10 @@
  * - Retention & Hook Experiment Log
  */
 
+// Use solid silhouette chess glyphs for both sides so white pieces stay crisp
+// with clean fill + outline across both dark and light themes.
 const PIECE_UNICODE = {
-  K: '♔', Q: '♕', R: '♖', B: '♗', N: '♘', P: '♙',
+  K: '♚', Q: '♛', R: '♜', B: '♝', N: '♞', P: '♟',
   k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟',
 };
 

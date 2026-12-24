@@ -1,8 +1,10 @@
 /* ==========================================================================
-   Design Tokens — Editorial / Technical Dark-Mode-First System
+   Design Tokens — Editorial / Technical System (Dark-Mode-First + Light Mode)
    ========================================================================== */
 
 :root {
+  --color-scheme: dark;
+
   /* Surfaces */
   --bg-canvas: #0b0d10;
   --bg-elevated: #11151b;
@@ -15,7 +17,33 @@
   --border-default: rgba(255, 255, 255, 0.13);
   --border-strong: rgba(255, 255, 255, 0.22);
 
-  /* Typography Ink (WCAG AA+ contrast on dark surfaces) */
+  /* Subtle Surface Tints & Overlays */
+  --grid-line: rgba(255, 255, 255, 0.026);
+  --header-bg: rgba(11, 13, 16, 0.82);
+  --mobile-nav-bg: #0d1015;
+  --surface-tint: rgba(255, 255, 255, 0.03);
+  --surface-tint-hover: rgba(255, 255, 255, 0.055);
+  --course-bg: rgba(255, 255, 255, 0.025);
+  --course-border: rgba(255, 255, 255, 0.045);
+  --metric-card-bg: linear-gradient(180deg, rgba(22, 27, 35, 0.9) 0%, var(--bg-elevated) 100%);
+  --hud-bg: rgba(9, 11, 14, 0.78);
+  --hud-border: rgba(255, 255, 255, 0.12);
+  --drawer-backdrop: rgba(5, 7, 10, 0.72);
+
+  /* Board & Shorts Surface Tokens */
+  --board-light: #252c36;
+  --board-dark: #141920;
+  --board-coord: rgba(255, 255, 255, 0.35);
+  --piece-white: #f4f7fb;
+  --piece-white-stroke: 0px transparent;
+  --piece-white-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+  --piece-black: #8c9bb0;
+  --piece-black-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+  --short-frame-bg: linear-gradient(160deg, #171e28 0%, #0d1117 60%, #121a18 100%);
+  --short-grid-line: rgba(255, 255, 255, 0.03);
+  --short-play-bg: rgba(11, 13, 16, 0.78);
+
+  /* Typography Ink (WCAG AA+ contrast) */
   --text-primary: #f2f5f8;
   --text-secondary: #a4b0c0;
   --text-muted: #768396;
@@ -23,6 +51,7 @@
 
   /* Disciplined Accents */
   --accent-emerald: #3ecf8e;
+  --accent-emerald-hover: #4ed99b;
   --accent-emerald-dim: rgba(62, 207, 142, 0.14);
   --accent-emerald-border: rgba(62, 207, 142, 0.34);
 
@@ -69,4 +98,64 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 160ms;
   --duration-med: 280ms;
+}
+
+/* Editorial Alabaster Light Theme */
+:root[data-theme="light"] {
+  --color-scheme: light;
+
+  --bg-canvas: #f5f7fa;
+  --bg-elevated: #ffffff;
+  --bg-surface: #edf1f6;
+  --bg-surface-hover: #e3e9f1;
+  --bg-inset: #e9eef4;
+
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-default: rgba(15, 23, 42, 0.15);
+  --border-strong: rgba(15, 23, 42, 0.28);
+
+  --grid-line: rgba(15, 23, 42, 0.045);
+  --header-bg: rgba(245, 247, 250, 0.88);
+  --mobile-nav-bg: #ffffff;
+  --surface-tint: rgba(15, 23, 42, 0.035);
+  --surface-tint-hover: rgba(15, 23, 42, 0.065);
+  --course-bg: rgba(15, 23, 42, 0.028);
+  --course-border: rgba(15, 23, 42, 0.075);
+  --metric-card-bg: linear-gradient(180deg, #ffffff 0%, #f7f9fc 100%);
+  --hud-bg: rgba(255, 255, 255, 0.88);
+  --hud-border: rgba(15, 23, 42, 0.14);
+  --drawer-backdrop: rgba(15, 23, 42, 0.35);
+
+  --board-light: #e2e8f0;
+  --board-dark: #94a3b8;
+  --board-coord: rgba(15, 23, 42, 0.58);
+  --piece-white: #ffffff;
+  --piece-white-stroke: 0.9px #0f172a;
+  --piece-white-shadow: 0 1px 1.5px rgba(15, 23, 42, 0.55);
+  --piece-black: #0f172a;
+  --piece-black-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+  --short-frame-bg: linear-gradient(160deg, #edf2f7 0%, #f8fafc 60%, #ebf6f1 100%);
+  --short-grid-line: rgba(15, 23, 42, 0.045);
+  --short-play-bg: rgba(255, 255, 255, 0.9);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+
+  --accent-emerald: #0f8a58;
+  --accent-emerald-hover: #0b7349;
+  --accent-emerald-dim: rgba(15, 138, 88, 0.1);
+  --accent-emerald-border: rgba(15, 138, 88, 0.28);
+
+  --accent-amber: #a36405;
+  --accent-amber-dim: rgba(163, 100, 5, 0.1);
+  --accent-amber-border: rgba(163, 100, 5, 0.28);
+
+  --accent-sky: #1a6bb3;
+  --accent-sky-dim: rgba(26, 107, 179, 0.1);
+  --accent-sky-border: rgba(26, 107, 179, 0.28);
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 10px 26px rgba(15, 23, 42, 0.06);
+  --shadow-drawer: -16px 0 48px rgba(15, 23, 42, 0.18);
 }

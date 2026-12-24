@@ -4,8 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Personal portfolio of Wenxuan Chen, a Neuqua Valley High School sophomore focused on competitive math (AIME qualifier, ICTM), STEM academics, 2000-rated chess, and software engineering." />
-  <meta name="theme-color" content="#0b0d10" />
+  <meta name="theme-color" content="#0b0d10" id="meta-theme-color" />
   <title>Wenxuan Chen — Competitive Math, Academics &amp; Engineering</title>
+
+  <!-- Prevent flash of wrong theme before stylesheets paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.dataset.theme = saved;
+          var meta = document.getElementById('meta-theme-color');
+          if (meta) meta.setAttribute('content', saved === 'light' ? '#f5f7fa' : '#0b0d10');
+        }
+      } catch (_) {}
+    })();
+  </script>
 
   <!-- Crisp technical/editorial typography with fast display swap -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />

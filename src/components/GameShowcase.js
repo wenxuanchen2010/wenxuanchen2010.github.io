@@ -297,12 +297,57 @@ function initRtsPreviewCanvas(container, showToast) {
   };
 
   const draw = () => {
-    // Background terrain slate
-    ctx.fillStyle = '#0a0e13';
+    const isLight = document.documentElement.dataset.theme === 'light';
+    const pal = isLight
+      ? {
+          bg: '#eef2f6',
+          grid: 'rgba(15, 23, 42, 0.075)',
+          ring: 'rgba(15, 138, 88, 0.25)',
+          rallyLine: 'rgba(26, 107, 179, 0.42)',
+          rallyRing: 'rgba(26, 107, 179, 0.85)',
+          rallyDot: '#1a6bb3',
+          goldFill: 'rgba(163, 100, 5, 0.16)',
+          goldStroke: 'rgba(163, 100, 5, 0.78)',
+          woodFill: 'rgba(15, 138, 88, 0.15)',
+          woodStroke: 'rgba(15, 138, 88, 0.72)',
+          label: 'rgba(15, 23, 42, 0.68)',
+          tcBg: '#dff1e9',
+          tcStroke: '#0f8a58',
+          tcInner: 'rgba(15, 138, 88, 0.22)',
+          tcLabel: '#0f8a58',
+          scoutRing: 'rgba(26, 107, 179, 0.55)',
+          scoutDot: '#1a6bb3',
+          carryDot: '#b87006',
+          villagerDot: '#0f8a58',
+        }
+      : {
+          bg: '#0a0e13',
+          grid: 'rgba(255, 255, 255, 0.04)',
+          ring: 'rgba(62, 207, 142, 0.14)',
+          rallyLine: 'rgba(108, 180, 238, 0.28)',
+          rallyRing: 'rgba(108, 180, 238, 0.75)',
+          rallyDot: '#6cb4ee',
+          goldFill: 'rgba(226, 183, 107, 0.16)',
+          goldStroke: 'rgba(226, 183, 107, 0.65)',
+          woodFill: 'rgba(62, 207, 142, 0.14)',
+          woodStroke: 'rgba(62, 207, 142, 0.55)',
+          label: 'rgba(255, 255, 255, 0.55)',
+          tcBg: '#182421',
+          tcStroke: '#3ecf8e',
+          tcInner: 'rgba(62, 207, 142, 0.24)',
+          tcLabel: '#3ecf8e',
+          scoutRing: 'rgba(108, 180, 238, 0.55)',
+          scoutDot: '#6cb4ee',
+          carryDot: '#e2b76b',
+          villagerDot: '#3ecf8e',
+        };
+
+    // Background terrain slate / blueprint paper
+    ctx.fillStyle = pal.bg;
     ctx.fillRect(0, 0, width, height);
 
-    // Subtle isometric-inspired tactical tile grid
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+    // Subtle tactical tile grid
+    ctx.strokeStyle = pal.grid;
     ctx.lineWidth = 1;
     const stepX = 48;
     const stepY = 32;
@@ -321,7 +366,7 @@ function initRtsPreviewCanvas(container, showToast) {
     const tcX = state.townCenter.x * width;
     const tcY = state.townCenter.y * height;
 
-    ctx.strokeStyle = 'rgba(62, 207, 142, 0.14)';
+    ctx.strokeStyle = pal.ring;
     ctx.setLineDash([4, 5]);
     ctx.beginPath();
     ctx.arc(tcX, tcY, Math.min(width, height) * 0.25, 0, Math.PI * 2);
@@ -332,7 +377,7 @@ function initRtsPreviewCanvas(container, showToast) {
     const rx = state.rally.x * width;
     const ry = state.rally.y * height;
 
-    ctx.strokeStyle = 'rgba(108, 180, 238, 0.28)';
+    ctx.strokeStyle = pal.rallyLine;
     ctx.lineWidth = 1.25;
     ctx.setLineDash([5, 5]);
     ctx.beginPath();
@@ -342,13 +387,13 @@ function initRtsPreviewCanvas(container, showToast) {
     ctx.setLineDash([]);
 
     const pulse = 8 + Math.sin(state.pulseTime * 3.5) * 3;
-    ctx.strokeStyle = 'rgba(108, 180, 238, 0.75)';
+    ctx.strokeStyle = pal.rallyRing;
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.arc(rx, ry, pulse, 0, Math.PI * 2);
     ctx.stroke();
 
-    ctx.fillStyle = '#6cb4ee';
+    ctx.fillStyle = pal.rallyDot;
     ctx.beginPath();
     ctx.arc(rx, ry, 3, 0, Math.PI * 2);
     ctx.fill();
@@ -359,8 +404,8 @@ function initRtsPreviewCanvas(container, showToast) {
       const y = res.y * height;
       const isGold = res.kind === 'gold';
 
-      ctx.fillStyle = isGold ? 'rgba(226, 183, 107, 0.16)' : 'rgba(62, 207, 142, 0.14)';
-      ctx.strokeStyle = isGold ? 'rgba(226, 183, 107, 0.65)' : 'rgba(62, 207, 142, 0.55)';
+      ctx.fillStyle = isGold ? pal.goldFill : pal.woodFill;
+      ctx.strokeStyle = isGold ? pal.goldStroke : pal.woodStroke;
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(x, y - 13);
@@ -371,25 +416,25 @@ function initRtsPreviewCanvas(container, showToast) {
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+      ctx.fillStyle = pal.label;
       ctx.font = '500 10px "JetBrains Mono", monospace';
       ctx.textAlign = 'center';
       ctx.fillText(res.label, x, y + 25);
     }
 
-    // Draw Town Center (isometric block)
-    ctx.fillStyle = '#182421';
-    ctx.strokeStyle = '#3ecf8e';
+    // Draw Town Center
+    ctx.fillStyle = pal.tcBg;
+    ctx.strokeStyle = pal.tcStroke;
     ctx.lineWidth = 1.8;
     ctx.beginPath();
     ctx.rect(tcX - 24, tcY - 18, 48, 36);
     ctx.fill();
     ctx.stroke();
 
-    ctx.fillStyle = 'rgba(62, 207, 142, 0.24)';
+    ctx.fillStyle = pal.tcInner;
     ctx.fillRect(tcX - 16, tcY - 10, 32, 20);
 
-    ctx.fillStyle = '#3ecf8e';
+    ctx.fillStyle = pal.tcLabel;
     ctx.font = '600 10px "JetBrains Mono", monospace';
     ctx.textAlign = 'center';
     ctx.fillText('TOWN CENTER', tcX, tcY + 32);
@@ -399,9 +444,8 @@ function initRtsPreviewCanvas(container, showToast) {
       const ux = u.x * width;
       const uy = u.y * height;
 
-      // Subtle selection ring for scouts
       if (u.role === 'scout') {
-        ctx.strokeStyle = 'rgba(108, 180, 238, 0.55)';
+        ctx.strokeStyle = pal.scoutRing;
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.arc(ux, uy, 8, 0, Math.PI * 2);
@@ -410,10 +454,10 @@ function initRtsPreviewCanvas(container, showToast) {
 
       ctx.fillStyle =
         u.role === 'scout'
-          ? '#6cb4ee'
+          ? pal.scoutDot
           : u.carrying
-            ? '#e2b76b'
-            : '#3ecf8e';
+            ? pal.carryDot
+            : pal.villagerDot;
       ctx.beginPath();
       ctx.arc(ux, uy, 4.2, 0, Math.PI * 2);
       ctx.fill();
@@ -463,6 +507,7 @@ function initRtsPreviewCanvas(container, showToast) {
   }
 
   window.addEventListener('resize', resize, { passive: true });
+  window.addEventListener('themechange', draw);
   resize();
 
   // Fixed-timestep loop (20Hz sim, 60Hz render)
